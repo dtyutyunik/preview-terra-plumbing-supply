@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Terra Plumbing and Electrical Supply | Sheepshead Bay, Brooklyn (concept preview)</title>
+<meta name="description" content="Concept preview: plumbing, electrical and HVAC supplies at 2460 E 17th St, Sheepshead Bay, Brooklyn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <span data-ru="Концепт-превью от Дмитрия, это не официальный сайт Terra Plumbing and Electrical Supply">Concept preview by Dmitriy, not the official site of Terra Plumbing and Electrical Supply</span>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Terra Plumbing and Electrical Supply, top of page">
+    <span class="brand-mark">TERRA</span>
+    <span class="brand-sub" data-ru="Сантехника и электрика">Plumbing &amp; Electrical Supply</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#shelves" data-ru="Товары">What we stock</a>
+    <a href="#who" data-ru="Для кого">Who we serve</a>
+    <a href="#visit" data-ru="Как добраться">Visit</a>
+  </nav>
+  <div class="top-actions">
+    <button class="lang" type="button" aria-label="Switch language / Сменить язык"><span class="on">EN</span><span>RU</span></button>
+    <a class="btn btn-call small" href="tel:+17189659000"><span data-ru="Позвонить">Call</span> <span class="num">(718) 965-9000</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="open-pill" id="openNow" aria-live="polite">Mon to Fri 7 AM to 6 PM</p>
+      <h1 class="hero-title">
+        <span class="t-big">TERRA</span>
+        <span class="t-line" data-ru="Сантехника, электрика и HVAC на East 17th Street">Plumbing, electrical and HVAC supply on East 17th Street</span>
+      </h1>
+      <p class="hero-lede" data-ru="Трубы, фитинги, краны, провод, автоматы и всё для отопления и кондиционеров. Для хозяев квартир и для мастеров, в Шипсхед-Бэй, Бруклин.">Pipes, fittings, valves, wire, breakers and heating and cooling supplies. For homeowners and for the trades, in Sheepshead Bay, Brooklyn.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+17189659000"><span data-ru="Позвонить в магазин">Call the counter</span></a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=2460+E+17th+St,+Brooklyn,+NY+11235" target="_blank" rel="noopener"><span data-ru="Маршрут">Directions</span></a>
+      </div>
+      <p class="rating" aria-label="Rated 4.2 out of 5 from 21 Google reviews">
+        <span class="stars" aria-hidden="true"><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:.2"></i></span>
+        <b>4.2</b> <span data-ru="21 отзыв в Google">21 Google reviews</span>
+      </p>
+    </div>
+
+    <div class="rig" id="rig">
+      <canvas id="pipeCanvas" aria-label="3D model of a copper pipe run with a brass valve. Drag to turn it."></canvas>
+      <img class="rig-fallback" src="assets/copper-fittings-bins.jpg" alt="Copper elbows and couplings in blue bins (placeholder photo)">
+      <div class="rig-tag" id="rigTag" hidden></div>
+      <div class="rig-ui">
+        <button type="button" class="rig-btn" id="explodeBtn" aria-pressed="false"><span data-ru="Разобрать на детали">Take it apart</span></button>
+        <button type="button" class="rig-btn rig-valve" id="valveBtn" aria-pressed="false"><span data-ru="Открыть кран">Open the valve</span></button>
+      </div>
+      <p class="rig-hint" data-ru="Крутите модель пальцем или мышкой. Детали подписаны, когда модель разобрана.">Drag to turn it. Take it apart to see each fitting by name.</p>
+      <p class="rig-note" data-ru="3D-иллюстрация, не реальный товар магазина">3D illustration, not the shop's own stock</p>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Pipes</span><span>Fittings</span><span>Valves</span><span>Faucets</span><span>Wire</span><span>Outlets</span><span>Breakers</span><span>HVAC</span><span>Tools</span>
+      <span>Pipes</span><span>Fittings</span><span>Valves</span><span>Faucets</span><span>Wire</span><span>Outlets</span><span>Breakers</span><span>HVAC</span><span>Tools</span>
+    </div>
+  </div>
+
+  <!-- SHELVES: the sign board -->
+  <section class="shelves" id="shelves">
+    <div class="shelves-head">
+      <h2 data-ru="Что на полках">What's on the shelves</h2>
+      <p data-ru="Три направления под одной крышей: сантехника, электрика, отопление и вентиляция. Наличие и бренды меняются, поэтому позвоните и уточните до приезда.">Three trades under one roof: plumbing, electrical, and heating and ventilation. Stock and brands change, so call to check before you drive over.</p>
+    </div>
+    <ul class="board">
+      <li class="panel">
+        <figure><img src="assets/copper-fittings-bins.jpg" alt="Copper elbows and couplings in blue bins" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Трубы, фитинги и краны">Pipes, fittings and valves</h3>
+        <p data-ru="Для воды и отопления.">For water lines and heating.</p>
+      </li>
+      <li class="panel">
+        <figure><img src="assets/brass-spigot.jpg" alt="Old brass water spigot on a wall" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Смесители, раковины, сантехника">Faucets, sinks and fixtures</h3>
+        <p data-ru="Для кухни и ванной.">For the kitchen and the bathroom.</p>
+      </li>
+      <li class="panel">
+        <figure><img src="assets/electrical-wires.jpg" alt="Bundle of colored electrical wires" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Провод, розетки, выключатели">Wire, outlets and switches</h3>
+        <p data-ru="Всё для электромонтажа.">The electrical side of the job.</p>
+      </li>
+      <li class="panel">
+        <figure><img src="assets/breaker-panel.jpg" alt="Open breaker panel with circuit breakers" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Автоматы">Breakers</h3>
+        <p data-ru="Спросите про нужный номинал.">Ask for the size you need.</p>
+      </li>
+      <li class="panel">
+        <figure><img src="assets/ac-unit-brick.jpg" alt="Outdoor air conditioner unit on a brick wall" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Оборудование HVAC">HVAC equipment and supplies</h3>
+        <p data-ru="Отопление, вентиляция, кондиционеры.">Heating, ventilation and air conditioning.</p>
+      </li>
+      <li class="panel">
+        <figure><img src="assets/supply-shelves.jpg" alt="Packed supply shelves with boxes and a ladder" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+        <h3 data-ru="Инструменты и мелочи">Tools and small parts</h3>
+        <p data-ru="Всё мелкое для монтажа.">The small things an install needs.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- WHO -->
+  <section class="who" id="who">
+    <article class="who-card home">
+      <figure><img src="assets/plumber-at-wall.jpg" alt="Person working on a pipe under a sink" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+      <div class="who-text">
+        <h2 data-ru="Для дома">For your home</h2>
+        <p data-ru="Лопнула труба, перестала работать розетка, нужен новый смеситель. Деталь можно купить рядом с домом, а не на другом конце города. Продавцы подскажут, что подойдёт именно для вашей задачи.">A burst pipe, a dead outlet, a new faucet. Get the part close to home, not across the city. The staff will tell you which part fits your job.</p>
+      </div>
+    </article>
+    <article class="who-card trade">
+      <figure><img src="assets/copper-pipes-wall.jpg" alt="Two copper pipes in an opened brick wall" loading="lazy"><figcaption class="ph">Placeholder photo</figcaption></figure>
+      <div class="who-text">
+        <h2 data-ru="Для мастеров и бригад">For the trades</h2>
+        <p data-ru="Сантехника, электрика и HVAC в одном месте, без поездок по разным магазинам. Заказ можно забрать самому или оформить доставку. Рядом есть где припарковаться.">Plumbing, electrical and HVAC in one stop, so a crew doesn't drive between stores. Pick the order up or have it delivered. There's parking near the store.</p>
+        <a class="link-call" href="tel:+17189659000" data-ru="Спросить про доставку">Ask about delivery</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" aria-labelledby="revTitle">
+    <div class="reviews-score">
+      <p class="big-score">4.2</p>
+      <span class="stars lg" aria-hidden="true"><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:1"></i><i style="--fill:.2"></i></span>
+      <h2 id="revTitle" data-ru="21 отзыв в Google">from 21 Google reviews</h2>
+    </div>
+    <ul class="quotes">
+      <li><blockquote>"Great selection, knowledgeable staff, competitive prices."</blockquote><span data-ru="Из отзывов в Google">From Google reviews</span></li>
+      <li><blockquote>"They always give advice and the best prices!"</blockquote><span data-ru="Из отзывов в Google">From Google reviews</span></li>
+      <li><blockquote>"Nice place open later conveniently good parking"</blockquote><span data-ru="Из отзывов в Google">From Google reviews</span></li>
+    </ul>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-info">
+      <h2 data-ru="Приезжайте">Come by the counter</h2>
+      <address>
+        2460 E 17th St<br>Brooklyn, NY 11235
+        <small data-ru="Шипсхед-Бэй, между Avenue X и Avenue Y">Sheepshead Bay, between Avenue X and Avenue Y</small>
+      </address>
+      <table class="hours" aria-label="Opening hours">
+        <tbody>
+          <tr data-day="1"><th data-ru="Понедельник">Monday</th><td>7 AM to 6 PM</td></tr>
+          <tr data-day="2"><th data-ru="Вторник">Tuesday</th><td>7 AM to 6 PM</td></tr>
+          <tr data-day="3"><th data-ru="Среда">Wednesday</th><td>7 AM to 6 PM</td></tr>
+          <tr data-day="4"><th data-ru="Четверг">Thursday</th><td>7 AM to 6 PM</td></tr>
+          <tr data-day="5"><th data-ru="Пятница">Friday</th><td>7 AM to 6 PM</td></tr>
+          <tr data-day="6"><th data-ru="Суббота">Saturday</th><td>7 AM to 2 PM</td></tr>
+          <tr data-day="0"><th data-ru="Воскресенье">Sunday</th><td data-ru="Закрыто">Closed</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" data-ru="Часы по данным Google. В праздники график может меняться, лучше позвонить заранее.">Hours as listed on Google. Holiday hours can change, so call ahead.</p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+17189659000"><span data-ru="Позвонить">Call</span> (718) 965-9000</a>
+        <a class="btn btn-ghost dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=2460+E+17th+St,+Brooklyn,+NY+11235" target="_blank" rel="noopener"><span data-ru="Маршрут">Directions</span></a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map: 2460 E 17th St, Brooklyn, NY 11235" src="https://maps.google.com/maps?q=2460%20E%2017th%20St%2C%20Brooklyn%2C%20NY%2011235&amp;z=16&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><span class="brand-mark">TERRA</span><p>Terra Plumbing and Electrical Supply<br>2460 E 17th St, Brooklyn, NY 11235<br><a href="tel:+17189659000">(718) 965-9000</a></p></div>
+  <p class="foot-note" data-ru="Концепт-превью от Дмитрия, это не официальный сайт Terra Plumbing and Electrical Supply. Все фото со стоков, это не фото магазина.">Concept preview by Dmitriy, not the official site of Terra Plumbing and Electrical Supply. All photos are stock placeholders, not photos of the shop.</p>
+  <p class="credits">Placeholder photos from Unsplash (Unsplash License): Guille B, @sparkledump, Kier in Sight Archives, Markus Spiske, Everett Pachmann, @artemisss666, @p_pixels_p, Timur Shakerzianov. 3D pipe model drawn in code with three.js.</p>
+</footer>
+
+<script src="main.js" defer></script>
+<script type="module" src="pipes.js"></script>
+</body>
+</html>
