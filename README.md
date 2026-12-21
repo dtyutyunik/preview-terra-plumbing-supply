@@ -24,13 +24,12 @@ npx http-server -p 8080 .
 | File | Shows | Author | Source |
 |---|---|---|---|
 | copper-fittings-bins.jpg | Copper elbows and couplings in blue bins | Guille B | https://unsplash.com/photos/a-bunch-of-blue-bins-filled-with-lots-of-copper-ONZIRho_-TM |
-| brass-valves.jpg | Brass valves and fittings | Guille B | https://unsplash.com/photos/a-close-up-of-a-bunch-of-valves-on-a-table-1s2AIkXFQSk |
 | copper-pipes-wall.jpg | Copper pipes in an opened brick wall | @sparkledump | https://unsplash.com/photos/a-pair-of-copper-pipes-sitting-on-top-of-a-wall-c5aW5Xy-O7c |
 | electrical-wires.jpg | Colored electrical wires | Kier in Sight Archives | https://unsplash.com/photos/a-colorful-bundle-of-electrical-wires-on-a-light-background-Sbxf5Dbyerk |
 | breaker-panel.jpg | Breaker panel | Markus Spiske | https://unsplash.com/photos/electrical-switch-box-with-circuit-breakers-kK7uPfb2YWU |
 | ac-unit-brick.jpg | AC unit on a brick wall | Everett Pachmann | https://unsplash.com/photos/a-white-air-conditioner-sitting-on-top-of-a-brick-wall-JsPkVrHMQoo |
-| supply-shelves.jpg | Packed supply shelves | @artemisss666 | https://unsplash.com/photos/a-cluttered-hardware-store-with-shelves-full-of-boxes-UHXBNCK7Hu4 |
-| brass-spigot.jpg | Old brass spigot | @p_pixels_p | https://unsplash.com/photos/brass-faucet-with-water-droplets-Dkct4PLm5J0 |
+| chrome-faucet.jpg | Chrome bathroom faucet over a sink | @ulevik | https://unsplash.com/photos/gray-stainless-steel-faucet-8jQC5RHWuSE |
+| wrenches.jpg | Pipe wrench and adjustable wrench | @mattartz | https://unsplash.com/photos/gray-adjustable-wrench-and-gray-pipe-wrench-4mAcustUNPs |
 | plumber-at-wall.jpg | Tradesman at a pipe under a sink | Timur Shakerzianov | https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo |
 
 Libraries: three.js 0.170 (MIT) from jsDelivr. Fonts: Unbounded and Golos Text (Google Fonts, OFL).

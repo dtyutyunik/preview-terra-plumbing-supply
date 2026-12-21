@@ -25,6 +25,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -33,16 +35,23 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
 camera.position.set(3.2, 2.4, 9.4);
 
-const key = new THREE.DirectionalLight(0xfff1d6, 1.6);
-key.position.set(4, 6, 5);
+const key = new THREE.DirectionalLight(0xfff1d6, 1.7);
+key.position.set(3, 8, 4);
+key.castShadow = true;
+key.shadow.mapSize.set(small ? 512 : 1024, small ? 512 : 1024);
+key.shadow.camera.left = -6; key.shadow.camera.right = 6; key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+key.shadow.radius = 12; key.shadow.bias = -0.0005;
 scene.add(key);
+const rim = new THREE.DirectionalLight(0xffd21f, 0.7);
+rim.position.set(-6, 2, -4);
+scene.add(rim);
 scene.add(new THREE.HemisphereLight(0xbfd2ff, 0x1d3e9a, 0.6));
 
 // Materials
-const copper = new THREE.MeshStandardMaterial({ color: 0xc8764a, metalness: 1, roughness: 0.28 });
-const copperDark = new THREE.MeshStandardMaterial({ color: 0xa65a33, metalness: 1, roughness: 0.38 });
-const brass = new THREE.MeshStandardMaterial({ color: 0xd2a640, metalness: 1, roughness: 0.25 });
-const redGrip = new THREE.MeshStandardMaterial({ color: 0xd7262e, metalness: 0.05, roughness: 0.45 });
+const copper = new THREE.MeshPhysicalMaterial({ color: 0xd4825a, metalness: 1, roughness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.18, envMapIntensity: 1.25 });
+const copperDark = new THREE.MeshPhysicalMaterial({ color: 0xb8683e, metalness: 1, roughness: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 1.15 });
+const brass = new THREE.MeshPhysicalMaterial({ color: 0xdcb04a, metalness: 1, roughness: 0.18, clearcoat: 0.5, clearcoatRoughness: 0.15, envMapIntensity: 1.3 });
+const redGrip = new THREE.MeshPhysicalMaterial({ color: 0xc81e26, metalness: 0, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 });
 const flowMat = new THREE.MeshBasicMaterial({ color: 0x6cc4ff, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
 const dropMat = new THREE.MeshStandardMaterial({ color: 0x8fd3ff, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.85 });
 
@@ -79,12 +88,19 @@ function collar(at, dir, len = R * 2.4, rad = R * 1.28, mat = copperDark) {
   return m;
 }
 
+const RB = R * 1.7; // bend radius of an elbow fitting
 function elbow(at, d1, d2) {
+  // d1, d2 point from the corner along the two arms
   const g = new THREE.Group(); g.position.copy(at);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(R * 1.3, SEG, SEG / 2), copperDark);
-  g.add(ball);
-  g.add(collar(d1.clone().multiplyScalar(R * 1.4), d1));
-  g.add(collar(d2.clone().multiplyScalar(R * 1.4), d2));
+  const xAx = d2.clone().negate(), yAx = d1.clone().negate(), zAx = new THREE.Vector3().crossVectors(xAx, yAx);
+  const bend = new THREE.Mesh(new THREE.TorusGeometry(RB, R * 1.2, SEG / 2, 24, Math.PI / 2), copperDark);
+  bend.matrixAutoUpdate = true;
+  const m = new THREE.Matrix4().makeBasis(xAx, yAx, zAx);
+  bend.quaternion.setFromRotationMatrix(m);
+  bend.position.copy(d1.clone().add(d2).multiplyScalar(RB));
+  g.add(bend);
+  g.add(collar(d1.clone().multiplyScalar(RB + R * 0.55), d1, R * 1.1, R * 1.3));
+  g.add(collar(d2.clone().multiplyScalar(RB + R * 0.55), d2, R * 1.1, R * 1.3));
   return addPart(g, 'Elbow, 90°');
 }
 
@@ -115,6 +131,7 @@ function ballValve(at, dir) {
   const g = new THREE.Group(); g.position.copy(at);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.75, R * 1.75, R * 5.6, 6), brass);
   orientY(body, dir); g.add(body);
+  for (const k of [-1, 1]) { const nut = new THREE.Mesh(new THREE.CylinderGeometry(R * 2.0, R * 2.0, R * 1.1, 6), brass); nut.position.copy(dir.clone().multiplyScalar(k * R * 2.5)); orientY(nut, dir); g.add(nut); }
   const belly = new THREE.Mesh(new THREE.SphereGeometry(R * 2.05, SEG, SEG / 2), brass);
   belly.scale.set(1, 0.9, 1); g.add(belly);
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.45, R * 0.45, R * 2.6, 12), brass);
@@ -150,22 +167,22 @@ const nX = X.clone().negate(), nY = Y.clone().negate();
 cap(P[0].clone().addScaledVector(nX, 0.02), nX);
 pipe(P[0], V(-2.55, -0.55, 0), 0, 0);
 ballValve(V(-2.1, -0.55, 0), X);
-pipe(V(-1.65, -0.55, 0), P[1], 0, R * 1.3);
+pipe(V(-1.65, -0.55, 0), P[1], 0, RB);
 elbow(P[1], nX, Y);
-pipe(P[1], P[2], R * 1.3, R * 1.3);
+pipe(P[1], P[2], RB, RB);
 coupling(V(-1.0, 0.35, 0), Y);
 elbow(P[2], nY, X);
-pipe(P[2], V(0.35, 1.25, 0), R * 1.3, R * 2.6);
+pipe(P[2], V(0.35, 1.25, 0), RB, R * 2.6);
 tee(V(0.35, 1.25, 0), X, nX, Z);
-pipe(V(0.35, 1.25, 0), P[3], R * 2.6, R * 1.3);
+pipe(V(0.35, 1.25, 0), P[3], R * 2.6, RB);
 pipe(V(0.35, 1.25, 0), V(0.35, 1.25, 1.35), R * 2.4, 0);
 cap(V(0.35, 1.25, 1.37), Z);
 elbow(P[3], nX, nY);
-pipe(P[3], P[4], R * 1.3, R * 1.3);
+pipe(P[3], P[4], RB, RB);
 elbow(P[4], Y, X);
-pipe(P[4], P[5], R * 1.3, R * 1.3);
+pipe(P[4], P[5], RB, RB);
 elbow(P[5], nX, nY);
-pipe(P[5], P[6], R * 1.3, R * 0.6);
+pipe(P[5], P[6], RB, R * 0.6);
 spigot(P[6].clone().add(V(0, -R * 1.0, 0)));
 
 // center the run (FIT_R is filled below)
@@ -173,6 +190,12 @@ const box = new THREE.Box3().setFromObject(group);
 const center = box.getCenter(new THREE.Vector3());
 group.children.forEach(c => c.position.sub(center));
 parts.forEach(p => p.home.sub(center));
+group.traverse(o => { if (o.isMesh) o.castShadow = true; });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.14 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = box.min.y - center.y - 0.55;
+ground.receiveShadow = true;
+scene.add(ground);
 const FIT_R = box.getBoundingSphere(new THREE.Sphere()).radius * 0.86;
 const camDir = camera.position.clone().normalize();
 

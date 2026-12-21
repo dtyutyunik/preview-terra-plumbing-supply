@@ -19,17 +19,19 @@
   window.terraLang = function () { return lang; };
 
   // Hours from Google: Mon-Fri 7-18, Sat 7-14, Sun closed.
+  var CLOSED_DATES = { '12-25': true, '01-01': true };
   var HOURS = { 0: null, 1: [7, 18], 2: [7, 18], 3: [7, 18], 4: [7, 18], 5: [7, 18], 6: [7, 14] };
   function nyNow() {
     var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
     var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
     var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    return { day: days[map.weekday], h: (+map.hour % 24) + (+map.minute) / 60 };
+    var md = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: '2-digit', day: '2-digit' }).format(new Date()).replace('/', '-');
+    return { day: days[map.weekday], h: (+map.hour % 24) + (+map.minute) / 60, holiday: !!CLOSED_DATES[md] };
   }
   function fmt(h) { if (lang === 'ru') return h + ':00'; return (h > 12 ? h - 12 : h) + (h >= 12 ? ' PM' : ' AM'); }
   function updateOpen() {
     var pill = document.getElementById('openNow');
-    var n = nyNow(); var t = HOURS[n.day];
+    var n = nyNow(); var t = n.holiday ? null : HOURS[n.day];
     var open = t && n.h >= t[0] && n.h < t[1];
     pill.classList.toggle('is-open', !!open);
     pill.classList.toggle('is-closed', !open);
@@ -50,4 +52,17 @@
   }
   updateOpen();
   setInterval(updateOpen, 60000);
+
+  // Phone action bar: appears once the hero buttons scroll away.
+  var bar = document.getElementById('actionbar');
+  var heroCta = document.querySelector('.hero .hero-cta');
+  if (bar && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var on = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      bar.classList.toggle('show', on);
+      document.body.classList.toggle('bar-on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+    }).observe(heroCta);
+  }
 })();
