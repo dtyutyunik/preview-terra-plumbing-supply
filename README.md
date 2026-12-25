@@ -2,7 +2,7 @@
 
 Concept preview by Dmitriy, not the official site of Terra Plumbing and Electrical Supply (2460 E 17th St, Sheepshead Bay, Brooklyn, NY 11235).
 
-A one-page static site showing what the shop's own website could look like. Facts used (name, address, phone (718) 965-9000, hours Mon to Fri 7 AM to 6 PM and Sat 7 AM to 2 PM per Google, 4.2 stars from 21 Google reviews, the three short Google review highlights, and what the shop sells) come from the shop's Google listing, its Russian Flyers directory listing and its Facebook page, checked 2026-12-21. No prices or brands are shown because none are published.
+A one-page static site showing what the shop's own website could look like. Facts used (name, address, phone (718) 965-9000, hours Mon to Fri 7 AM to 6 PM and Sat 7 AM to 2 PM per Google, 4.0 stars on Google, checked Dec 25, 2026, the three short Google review highlights, and what the shop sells) come from the shop's Google listing, its Russian Flyers directory listing and its Facebook page, checked 2026-12-21. No prices or brands are shown because none are published.
 
 ## Signature piece
 A copper pipe run with brass fittings, modeled in code with three.js (no downloaded model). It assembles on load and turns slowly; drag to turn it (desktop). "Take it apart" explodes it into labeled fittings (elbow, tee, coupling, end cap, ball valve, hose bibb). "Open the valve" (or a tap on the red lever) swings the lever and sends blue flow rings through the line, with drops from the spigot. With `prefers-reduced-motion` it renders assembled and still. If WebGL or the CDN is unavailable, a placeholder photo shows instead.
